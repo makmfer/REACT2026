@@ -9,7 +9,8 @@ const Footer = () => {
   const [cargando, setCargando] = useState(true);
 
   useEffect(() => {
-    fetch('/datos/staff.json')
+    //fetch('/datos/staff.json')
+    fetch(`${import.meta.env.BASE_URL}datos/staff.json`)
       .then((res) => {
         if (!res.ok) throw new Error('No se pudo cargar la información del equipo');
         return res.json();
@@ -32,7 +33,7 @@ const Footer = () => {
               <div key={persona.id || persona.nombre} className={styles.staffCard}>
                 {persona.imagen && (
                   <img 
-                    src={persona.imagen} 
+                    src={persona.imagen?.startsWith('http') ? persona.imagen : `${import.meta.env.BASE_URL}${persona.imagen?.replace(/^\//, '')}`} 
                     alt={persona.nombre} 
                     className={styles.staffImagen} 
                   />
@@ -72,7 +73,7 @@ const Footer = () => {
       {/* Copyright existente */}
       <div className={styles.copyrightContainer}>
         <p className={styles.copyright}>
-          © {anioActual} Proyecto Vestidos - Entertech - React Js <span className={styles.brand}></span>
+          © {anioActual} Proyecto Vestidos - Talento Tech - React Js <span className={styles.brand}></span>
         </p>
         <p className={styles.copyright}>
           <span className={styles.brand}>Gala & Glamour</span> – Todos los derechos reservados

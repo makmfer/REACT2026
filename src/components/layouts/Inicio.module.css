@@ -1,13 +1,140 @@
-.portada-container {
+.inicioWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  overflow: hidden;
 }
 
-.portada-img {
+/* Sección Hero / Portada */
+.heroSection {
+  position: relative;
   width: 100%;
-  height: auto;
-  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  background-color: var(--clr-border);
+}
+
+.portadaImg {
+  width: 100%;
+  height: 480px;
   object-fit: cover;
+  display: block;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Centrado vertical */
+  align-items: center;    /* Centrado horizontal (esto centra el botón y el texto) */
+  text-align: center;      /* Alinea las líneas de texto al centro */
+  padding: 2rem 1.5rem;
+  color: #ffffff;
+}
+
+.heroTitle {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 500;
+  color: #ffffff !important; /* Fuerza el color blanco */
+  margin: 0 0 0.75rem 0;
+  line-height: 1.2;
+}
+
+.heroSubtitle {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 300;
+  color: #f3f3f3 !important; /* Blanco suave */
+  margin: 0 0 1.75rem 0;
+  max-width: 550px;
+  line-height: 1.5;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  color: #1a1a1a;
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.85rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 auto; /* Asegura el centrado si es un elemento inline */
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.ctaButton:hover {
+  background-color: #f5f5f5;
+  transform: translateY(-2px);
+}
+
+/* Sección de Características / Beneficios */
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.featureCard {
+  background-color: #ffffff;
+  border: 1px solid var(--clr-border);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  transition: transform 0.2s ease;
+}
+
+.featureCard:hover {
+  transform: translateY(-4px);
+}
+
+.featureIcon {
+  font-size: 2rem;
+}
+
+.featureTitle {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--clr-text);
+  margin: 0;
+}
+
+.featureText {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  color: var(--clr-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Adaptación Mobile */
+@media (max-width: 768px) {
+  .heroOverlay {
+    padding: 1.5rem;
+  }
+
+  .portadaImg {
+    height: 350px;
+  }
+
+  .heroTitle {
+    font-size: 2rem;
+  }
+
+  .heroSubtitle {
+    font-size: 1rem;
+  }
 }
